@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="pt-ao">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>PADDA | Jornalismo e Engajamento</title>
+    
+    <!-- Bootstrap 5 & Google Fonts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Lora:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --deep-green: #3B0A0A;
+            --electric-green: #8B2E2E;
+            --militant-red: #d90429;
+            --soft-green: #F7F0F0;
+            --gold: #ffc107;
+            --text-main: #1A1A1A;
+            --transition: all 0.3s ease;
+            
+            /* Cores únicas para cada categoria */
+            --cat-politica: #1e3c72;
+            --cat-economia: #2e7d32;
+            --cat-desporto: #c62828;
+            --cat-cultura: #6a1b9a;
+            --cat-sociedade: #ef6c00;
+            --cat-internacional: #00838f;
+        }
+
+        body {
+            font-family: 'Public Sans', sans-serif;
+            background-color: #f8faf8;
+            color: var(--text-main);
+            overflow-x: hidden;
+            width: 100%;
+            padding-top: 80px; /* Espaço para o menu fixo */
+        }
+
+        h1, h2, h3, .navbar-brand { 
+            font-family: 'Montserrat', sans-serif; 
+            text-transform: uppercase; 
+            letter-spacing: -0.5px;
+        }
+
+        /* NAVBAR FIXA E SÓLIDA - sem background url problemático */
+        .premium-nav {
+            background: url(padda.jpg); /* tom escuro consistente */
+            border-bottom: 3px solid var(--deep-green);
+            padding: 0.5rem 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1030;
+        }
+
+        .navbar-brand { 
+            font-weight: 900; 
+            color: white !important; 
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+        
+        .nav-link { 
+            font-weight: 700; 
+            color: rgba(255,255,255,0.9) !important; 
+            cursor: pointer;
+            padding: 0.8rem 1rem !important;
+            transition: var(--transition);
+            border-radius: 8px;
+        }
+
+        .nav-link:hover { 
+            background: var(--soft-green);
+            color: var(--deep-green) !important; 
+        }
+
+        /* Menu mobile ajustado com fundo escuro */
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background: transparent;
+                padding: 1rem;
+                border-radius: 15px;
+                margin-top: 1rem;
+                border: 2px solid var(--soft-green);
+            }
+            
+            .nav-link {
+                text-align: left;
+                border-bottom: 1px solid #3a5b4e;
+                color: white !important;
+            }
+        }
+
+        .btn-militante {
+            background-color: var(--militant-red);
+            color: white !important;
+            font-weight: 800;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .btn-militante:hover {
+            background-color: #b90423;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(217, 4, 41, 0.3);
+        }
+
+        /* Hero Section responsiva */
+        .hero-section {
+            position: relative;
+            height: clamp(300px, 50vh, 600px);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #000;
+            margin: 1rem 0 2rem;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(0,59,31,0.2);
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .hero-section:hover img { opacity: 0.8; transform: scale(1.03); }
+
+        .hero-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: clamp(20px, 5vw, 50px);
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(1.5rem, 5vw, 3rem);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        /* Grid responsivo */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+            gap: 25px;
+            margin: 2rem 0;
+            width: 100%;
+        }
+
+        /* Cards com cores por categoria */
+        .news-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,59,31,0.1);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid #e0f0e0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(10,59,31,0.2);
+        }
+
+        /* Cores específicas por categoria */
+        .news-card[data-categoria="politica"] { border-top: 5px solid var(--cat-politica); }
+        .news-card[data-categoria="economia"] { border-top: 5px solid var(--cat-economia); }
+        .news-card[data-categoria="desporto"] { border-top: 5px solid var(--cat-desporto); }
+        .news-card[data-categoria="cultura"] { border-top: 5px solid var(--cat-cultura); }
+        .news-card[data-categoria="sociedade"] { border-top: 5px solid var(--cat-sociedade); }
+        .news-card[data-categoria="internacional"] { border-top: 5px solid var(--cat-internacional); }
+
+        .card-image-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-category-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-weight: 800;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid white;
+        }
+
+        /* Cores dos badges por categoria */
+        .news-card[data-categoria="politica"] .card-category-badge { background: var(--cat-politica); }
+        .news-card[data-categoria="economia"] .card-category-badge { background: var(--cat-economia); }
+        .news-card[data-categoria="desporto"] .card-category-badge { background: var(--cat-desporto); }
+        .news-card[data-categoria="cultura"] .card-category-badge { background: var(--cat-cultura); }
+        .news-card[data-categoria="sociedade"] .card-category-badge { background: var(--cat-sociedade); }
+        .news-card[data-categoria="internacional"] .card-category-badge { background: var(--cat-internacional); }
+
+        .card-content {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        /* Título colorido por categoria */
+        .news-card[data-categoria="politica"] .card-title { color: var(--cat-politica); }
+        .news-card[data-categoria="economia"] .card-title { color: var(--cat-economia); }
+        .news-card[data-categoria="desporto"] .card-title { color: var(--cat-desporto); }
+        .news-card[data-categoria="cultura"] .card-title { color: var(--cat-cultura); }
+        .news-card[data-categoria="sociedade"] .card-title { color: var(--cat-sociedade); }
+        .news-card[data-categoria="internacional"] .card-title { color: var(--cat-internacional); }
+
+        .card-summary {
+            color: #4a5a4a;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 2px solid #f0f7f0;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .card-footer i {
+            margin-right: 5px;
+        }
+
+        /* Category Header com cores específicas */
+        .category-header {
+            padding: clamp(30px, 8vw, 60px) clamp(20px, 5vw, 40px);
+            border-radius: 20px;
+            margin: 1rem 0 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .category-header.politica { background: linear-gradient(135deg, var(--cat-politica), #2a4f8a); }
+        .category-header.economia { background: linear-gradient(135deg, var(--cat-economia), #3b9c40); }
+        .category-header.desporto { background: linear-gradient(135deg, var(--cat-desporto), #e53935); }
+        .category-header.cultura { background: linear-gradient(135deg, var(--cat-cultura), #8e24aa); }
+        .category-header.sociedade { background: linear-gradient(135deg, var(--cat-sociedade), #ff8f00); }
+        .category-header.internacional { background: linear-gradient(135deg, var(--cat-internacional), #00acc1); }
+
+        .category-header h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            margin-bottom: 10px;
+        }
+
+        /* Reflexões Cards */
+        .reflexoes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+            gap: 25px;
+            margin: 2rem 0;
+        }
+
+        .reflexao-card {
+            background: linear-gradient(145deg, #ffffff, #f8fff8);
+            border-left: 8px solid var(--gold);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            border: 1px solid #ffeaa7;
+        }
+
+        .reflexao-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255,193,7,0.2);
+        }
+
+        .reflexao-texto {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #2d3d2d;
+            margin-bottom: 20px;
+            font-family: 'Lora', serif;
+            line-height: 1.6;
+        }
+
+        .reflexao-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px dashed #ffeaa7;
+        }
+
+        /* Artigo responsivo */
+        .article-container {
+            background: white;
+            border-radius: 30px;
+            padding: clamp(20px, 5vw, 40px);
+            box-shadow: 0 20px 40px rgba(0,59,31,0.1);
+            width: 100%;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #2e8b57;
+            font-size: 0.95rem;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 2px solid #f0f7f0;
+            border-bottom: 2px solid #f0f7f0;
+        }
+
+        .article-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #2d3d2d;
+            overflow-wrap: break-word;
+        }
+
+        .article-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer responsivo */
+        footer { 
+            background: var(--deep-green); 
+            color: white; 
+            padding: 40px 20px; 
+            margin-top: 50px; 
+            width: 100%;
+        }
+
+        /* Container principal responsivo */
+        .container {
+            width: 100%;
+            padding-right: 15px;
+            padding-left: 15px;
+            margin-right: auto;
+            margin-left: auto;
+            max-width: 1400px;
+        }
+
+        .view-content { 
+            animation: fadeIn 0.5s ease-in-out;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Ajustes mobile */
+        @media (max-width: 576px) {
+            .hero-meta {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .card-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .article-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            body {
+                padding-top: 70px; /* menu um pouco menor em mobile */
+            }
+        }
+
+        /* estilo do modal militante */
+        .modal-militante .modal-header {
+            background: var(--deep-green);
+            color: white;
+            border-bottom: 3px solid var(--gold);
+        }
+        .modal-militante .btn-whatsapp {
+            background-color: #25D366;
+            color: white;
+            font-weight: bold;
+            border: none;
+        }
+        .modal-militante .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation AGORA FIXO e SEM BACKGROUND IMAGEM -->
+    <nav class="navbar navbar-expand-lg premium-nav fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="javascript:void(0)" onclick="router.home()">PADDA</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" onclick="router.home()">HOME</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.category('politica')">POLÍTICA</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.category('economia')">ECONOMIA</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.category('desporto')">DESPORTO</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.category('cultura')">CULTURA</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.category('sociedade')">SOCIEDADE</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.category('internacional')">INTERNACIONAL</a></li>
+                    <li class="nav-item"><a class="nav-link" onclick="router.reflexoes()">REFLEXÕES</a></li>
+                </ul>
+                <div class="d-flex justify-content-center mt-3 mt-lg-0">
+                    <!-- Botão que abre o modal -->
+                    <a href="#" class="btn btn-militante" data-bs-toggle="modal" data-bs-target="#militanteModal">TORNAR-SE UM MILITANTE</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div id="main-view" class="container my-4 view-content">
+        <!-- Conteúdo dinâmico será injetado aqui -->
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <h3 class="mb-4">PADDA</h3>
+            <p class="opacity-50">Informação para quem não aceita o silêncio.</p>
+            <div class="d-flex justify-content-center gap-4 mt-4">
+                <a href="https://www.instagram.com/paddaap2/" style="color: white;"><i class="bi bi-instagram fs-4"></i></a>
+                <a href="https://www.facebook.com/profile.php?id=61582149812886" style="color: white"><i class="bi bi-facebook fs-4"></i></a>
+                <a href="https://x.com/padda_ap" style="color: white"><i class="bi bi-twitter-x fs-4"></i></a>
+                <a href="https://wa.me/244923949128" style="color: white"><i class="bi bi-whatsapp fs-4"></i></a>
+               <!-- <i class="bi bi-github fs-4"></i> -->
+            </div>
+            <hr class="my-4 opacity-25">
+            <small>&copy; 2026 PADDA. Todos os direitos reservados.</small>
+        </div>
+    </footer>
+
+    <!-- MODAL TORNAR-SE MILITANTE -->
+    <div class="modal fade modal-militante" id="militanteModal" tabindex="-1" aria-labelledby="militanteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="militanteModalLabel"><i class="bi bi-megaphone"></i> Junte-se à militância</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted mb-3">Preencha seus dados. A nossa equipa entrará em contacto pelo WhatsApp.</p>
+                    <form id="formMilitante" onsubmit="return enviarMilitanteWhats(event)">
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-person"></i> Nome completo</label>
+                            <input type="text" class="form-control" id="militanteNome" placeholder="Ex.: Joana Santos" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-envelope"></i> E-mail</label>
+                            <input type="email" class="form-control" id="militanteEmail" placeholder="exemplo@dominio.co.ao" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-telephone"></i> Telefone (com código)</label>
+                            <input type="tel" class="form-control" id="militanteTelefone" placeholder="+244 956 912 571" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><i class="bi bi-chat"></i> Mensagem (opcional)</label>
+                            <textarea class="form-control" id="militanteMensagem" rows="3" placeholder="Gostaria de apoiar a causa..."></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-whatsapp btn-lg">
+                                <i class="bi bi-whatsapp"></i> Enviar via WhatsApp
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <small class="text-secondary">Ao enviar, você será redirecionado para o WhatsApp.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Config Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBwo1VhxzqurQbdEnOLnv5hT0wqiASjEBc",
+            authDomain: "devspark-fdfd6.firebaseapp.com",
+            databaseURL: "https://devspark-fdfd6-default-rtdb.firebaseio.com",
+            projectId: "devspark-fdfd6",
+            storageBucket: "devspark-fdfd6.firebasestorage.app",
+            messagingSenderId: "130104371634",
+            appId: "1:130104371634:web:955dd8859fe004fc93dcab"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        let todasNoticias = [];
+        let todasReflexoes = [];
+
+        const catNome = {
+            'politica': 'POLÍTICA',
+            'economia': 'ECONOMIA',
+            'desporto': 'DESPORTO',
+            'cultura': 'CULTURA',
+            'sociedade': 'SOCIEDADE',
+            'internacional': 'INTERNACIONAL'
+        };
+
+        // Formatar data e hora
+        function formatarDataHora(dataString) {
+            if (!dataString) return 'Data não disponível';
+            try {
+                const partes = dataString.split('-');
+                if (partes.length === 3) {
+                    const [ano, mes, dia] = partes;
+                    return `${dia}/${mes}/${ano}`;
+                }
+                return dataString;
+            } catch (e) {
+                return dataString;
+            }
+        }
+
+        function formatarHora(timestamp) {
+            if (!timestamp) return '';
+            const data = new Date(timestamp);
+            return data.toLocaleTimeString('pt-AO', { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // Abrir notícia
+        function abrirNoticia(noticia) {
+            const titulo = noticia.titulo || 'Sem título';
+            const conteudo = noticia.conteudo || 'Conteúdo não disponível';
+            const autor = noticia.autor || 'Redação';
+            const data = noticia.data || '';
+            const hora = noticia.timestamp ? formatarHora(noticia.timestamp) : '';
+            const dataFormat = formatarDataHora(data);
+            const cat = catNome[noticia.categoria] || noticia.categoria || 'GERAL';
+            
+            let imagemHtml = '';
+            if (noticia.imagem && noticia.imagem.startsWith('data:image')) {
+                imagemHtml = `<img src="${noticia.imagem}" style="width:100%; max-height:400px; object-fit:cover; border-radius:20px;">`;
+            }
+
+            const htmlContent = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>${titulo} · PADDA</title>
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                <style>
+                    *{margin:0;padding:0;box-sizing:border-box;}
+                    body{background:#f0f7f0;padding:15px;font-family:'Public Sans',sans-serif;}
+                    .container{max-width:900px;margin:0 auto;background:white;border-radius:20px;padding:25px;border:2px solid #0a3b1f;}
+                    @media (min-width:768px){body{padding:30px;}.container{padding:40px;}}
+                </style>
+            </head>
+            <body>
+                <div class="container">
+                    <h1 style="color:#0a3b1f;font-weight:800;font-size:clamp(1.5rem,5vw,2.5rem);">${titulo}</h1>
+                    <div style="color:#2e8b57;margin:15px 0;font-size:0.95rem;">
+                        <i class="bi bi-person"></i> ${autor} · ${dataFormat} às ${hora} · 
+                        <span style="background:#0a3b1f;color:white;padding:4px 16px;border-radius:40px;display:inline-block;margin-top:5px;">${cat}</span>
+                    </div>
+                    ${imagemHtml ? '<div style="margin:25px 0;">'+imagemHtml+'</div>' : ''}
+                    <div style="font-size:1.1rem;line-height:1.8;white-space:pre-wrap;">${conteudo.replace(/\n/g,'<br>')}</div>
+                    <hr style="border:2px dashed #0a3b1f;margin:30px 0;">
+                    <button onclick="window.close()" style="background:#0a3b1f;color:white;border:none;padding:12px 30px;border-radius:40px;width:100%;cursor:pointer;">Fechar</button>
+                </div>
+            </body>
+            </html>
+            `;
+            
+            const blob = new Blob([htmlContent], {type: 'text/html'});
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank');
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // Fechar menu mobile
+        function closeMobileMenu() {
+            const navContent = document.getElementById('navbarContent');
+            if (navContent.classList.contains('show')) {
+                const bsCollapse = bootstrap.Collapse.getInstance(navContent);
+                if (bsCollapse) bsCollapse.hide();
+            }
+        }
+
+        // Carregar dados
+        function carregarDados() {
+            Promise.all([
+                database.ref('noticias').once('value'),
+                database.ref('reflexoes').once('value')
+            ]).then(([noticiasSnap, reflexoesSnap]) => {
+                const noticiasData = noticiasSnap.val();
+                if (noticiasData) {
+                    todasNoticias = Object.keys(noticiasData)
+                        .map(key => ({ ...noticiasData[key], firebaseKey: key }))
+                        .filter(n => n.status === 'publicado')
+                        .sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+                }
+
+                const reflexoesData = reflexoesSnap.val();
+                if (reflexoesData) {
+                    todasReflexoes = Object.keys(reflexoesData)
+                        .map(key => ({ ...reflexoesData[key], firebaseKey: key }))
+                        .sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+                }
+
+                router.home();
+            }).catch(error => {
+                console.error('Erro ao carregar:', error);
+                document.getElementById('main-view').innerHTML = '<div class="alert alert-danger">Erro ao carregar dados. Tente novamente.</div>';
+            });
+        }
+
+        // Router
+        const router = {
+            home: function() {
+                closeMobileMenu();
+                
+                if (todasNoticias.length === 0) {
+                    document.getElementById('main-view').innerHTML = '<div class="text-center py-5"><h3>Carregando...</h3></div>';
+                    return;
+                }
+
+                const featured = todasNoticias[0];
+                const outras = todasNoticias.slice(1, 7);
+
+                const view = document.getElementById('main-view');
+                
+                let html = `
+                    <div class="hero-section shadow" onclick="router.article('${featured.firebaseKey}')">
+                        <img src="${featured.imagem || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800'}" alt="Destaque">
+                        <div class="hero-content">
+                            <span class="badge bg-danger mb-2">DESTAQUE</span>
+                            <h1 class="fw-bold">${featured.titulo}</h1>
+                            <div class="hero-meta">
+                                <span><i class="bi bi-tag"></i> ${catNome[featured.categoria] || featured.categoria}</span>
+                                <span><i class="bi bi-calendar3"></i> ${formatarDataHora(featured.data)}</span>
+                                <span><i class="bi bi-clock"></i> ${featured.timestamp ? formatarHora(featured.timestamp) : ''}</span>
+                                <span><i class="bi bi-person"></i> ${featured.autor || 'Redação'}</span>
+                            </div>
+                            <p class="lead d-none d-md-block">${featured.resumo || ''}</p>
+                        </div>
+                    </div>
+
+                    <h2 class="mb-4 border-start border-4 border-primary ps-3">ÚLTIMAS NOTÍCIAS</h2>
+                    <div class="news-grid">
+                        ${outras.map(n => `
+                            <div class="news-card" data-categoria="${n.categoria}" onclick="router.article('${n.firebaseKey}')">
+                                <div class="card-image-wrapper">
+                                    <img src="${n.imagem || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800'}" alt="Notícia">
+                                    <span class="card-category-badge">${catNome[n.categoria] || n.categoria}</span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">${n.titulo}</div>
+                                    <div class="card-summary">${(n.resumo || '').substring(0, 100)}${n.resumo && n.resumo.length > 100 ? '...' : ''}</div>
+                                    <div class="card-footer">
+                                        <span><i class="bi bi-person"></i> ${n.autor || 'Redação'}</span>
+                                        <span><i class="bi bi-clock"></i> ${n.timestamp ? formatarHora(n.timestamp) : ''}</span>
+                                        <span><i class="bi bi-calendar3"></i> ${formatarDataHora(n.data)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                view.innerHTML = html;
+                window.scrollTo(0,0);
+            },
+
+            category: function(cat) {
+                closeMobileMenu();
+                
+                const filtradas = todasNoticias.filter(n => n.categoria === cat);
+                const view = document.getElementById('main-view');
+
+                let html = `
+                    <div class="category-header ${cat}">
+                        <h1><i class="bi bi-tag"></i> ${catNome[cat] || cat}</h1>
+                        <p class="lead">${filtradas.length} notícia${filtradas.length !== 1 ? 's' : ''} encontrada${filtradas.length !== 1 ? 's' : ''}</p>
+                    </div>
+
+                    <div class="news-grid">
+                        ${filtradas.length > 0 ? filtradas.map(n => `
+                            <div class="news-card" data-categoria="${n.categoria}" onclick="router.article('${n.firebaseKey}')">
+                                <div class="card-image-wrapper">
+                                    <img src="${n.imagem || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800'}" alt="Notícia">
+                                    <span class="card-category-badge">${catNome[n.categoria] || n.categoria}</span>
+                                </div>
+                                <div class="card-content">
+                                    <div class="card-title">${n.titulo}</div>
+                                    <div class="card-summary">${(n.resumo || '').substring(0, 120)}${n.resumo && n.resumo.length > 120 ? '...' : ''}</div>
+                                    <div class="card-footer">
+                                        <span><i class="bi bi-person"></i> ${n.autor || 'Redação'}</span>
+                                        <span><i class="bi bi-clock"></i> ${n.timestamp ? formatarHora(n.timestamp) : ''}</span>
+                                        <span><i class="bi bi-calendar3"></i> ${formatarDataHora(n.data)}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('') : '<div class="col-12 text-center py-5"><h3>Nenhuma notícia nesta categoria</h3></div>'}
+                    </div>
+                `;
+                view.innerHTML = html;
+                window.scrollTo(0,0);
+            },
+
+            article: function(key) {
+                closeMobileMenu();
+                
+                const noticia = todasNoticias.find(n => n.firebaseKey === key);
+                if (!noticia) return;
+
+                const view = document.getElementById('main-view');
+                
+                let html = `
+                    <div class="article-container">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#" onclick="router.home(); return false;">Home</a></li>
+                                <li class="breadcrumb-item"><a href="#" onclick="router.category('${noticia.categoria}'); return false;">${catNome[noticia.categoria] || noticia.categoria}</a></li>
+                                <li class="breadcrumb-item active">Artigo</li>
+                            </ol>
+                        </nav>
+
+                        <h1 class="display-4 fw-bold mb-4" style="color: var(--cat-${noticia.categoria});">${noticia.titulo}</h1>
+                        
+                        <div class="article-meta">
+                            <span><i class="bi bi-person-circle"></i> ${noticia.autor || 'Redação'}</span>
+                            <span><i class="bi bi-calendar3"></i> ${formatarDataHora(noticia.data)}</span>
+                            <span><i class="bi bi-clock"></i> ${noticia.timestamp ? formatarHora(noticia.timestamp) : ''}</span>
+                            <span class="badge bg-success" style="background: var(--cat-${noticia.categoria}) !important;">${catNome[noticia.categoria] || noticia.categoria}</span>
+                        </div>
+
+                        <img src="${noticia.imagem || 'https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800'}" class="img-fluid rounded-4 mb-4 w-100" alt="Imagem" style="max-height:500px; object-fit:cover;">
+
+                        <div class="article-content">
+                            <p class="lead fw-bold">${noticia.resumo || ''}</p>
+                            <p style="white-space: pre-wrap;">${noticia.conteudo || ''}</p>
+                        </div>
+
+                        <hr class="my-5">
+                        
+                        <button class="btn btn-outline-success btn-lg w-100 w-md-auto" onclick="router.home()"> 
+                            <i class="bi bi-arrow-left"></i> Voltar para Home
+                        </button>
+                    </div>
+                `;
+                view.innerHTML = html;
+                window.scrollTo(0,0);
+            },
+
+            reflexoes: function() {
+                closeMobileMenu();
+                
+                const view = document.getElementById('main-view');
+                
+                let html = `
+                    <div class="category-header" style="background: linear-gradient(135deg, #b8860b, #ffc107);">
+                        <h1><i class="bi bi-chat-quote"></i> REFLEXÕES</h1>
+                        <p class="lead">Mensagens de motivação e inspiração</p>
+                    </div>
+
+                    <div class="reflexoes-grid">
+                        ${todasReflexoes.length > 0 ? todasReflexoes.map(r => `
+                            <div class="reflexao-card">
+                                <div class="reflexao-texto">
+                                    <i class="bi bi-quote" style="font-size: 2rem; color: var(--gold); opacity: 0.5;"></i>
+                                    ${r.texto}
+                                </div>
+                                <div class="reflexao-footer">
+                                    <div class="reflexao-autor">
+                                        <i class="bi bi-person-circle"></i> ${r.autor || 'ADM'}
+                                    </div>
+                                    <div class="reflexao-data">
+                                        <i class="bi bi-calendar3"></i> ${formatarDataHora(r.data)}
+                                        ${r.timestamp ? `<i class="bi bi-clock ms-2"></i> ${formatarHora(r.timestamp)}` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('') : '<div class="col-12 text-center py-5"><h3>Nenhuma reflexão publicada</h3></div>'}
+                    </div>
+                `;
+                view.innerHTML = html;
+                window.scrollTo(0,0);
+            }
+        };
+
+        // Função que envia os dados do formulário para o WhatsApp
+        window.enviarMilitanteWhats = function(event) {
+            event.preventDefault();  // Evita reload da página
+
+            const nome = document.getElementById('militanteNome').value.trim();
+            const email = document.getElementById('militanteEmail').value.trim();
+            const telefone = document.getElementById('militanteTelefone').value.trim();
+            const mensagem = document.getElementById('militanteMensagem').value.trim();
+
+            if (!nome || !email || !telefone) {
+                alert('Por favor, preencha nome, e-mail e telefone.');
+                return false;
+            }
+
+            // Número de destino (whatsapp)
+            const numero = '+244923949128';  // sem espaços nem caracteres especiais
+
+            // Monta o texto que será enviado
+            let texto = `Olá, gostaria de me tornar militante do PADDA.%0A%0A`;
+            texto += `*Nome*: ${nome}%0A`;
+            texto += `*E-mail*: ${email}%0A`;
+            texto += `*Telefone*: ${telefone}%0A`;
+            if (mensagem !== '') {
+                texto += `*Mensagem*: ${mensagem}%0A`;
+            }
+
+            // URL do WhatsApp
+            const url = `https://wa.me/${numero}?text=${texto}`;
+
+            // Fecha o modal (opcional, mas agradável)
+            const modalEl = document.getElementById('militanteModal');
+            const modalInstance = bootstrap.Modal.getInstance(modalEl);
+            if (modalInstance) modalInstance.hide();
+
+            // Redireciona para o WhatsApp
+            window.open(url, '_blank');
+
+            // Limpa o formulário (opcional)
+            document.getElementById('formMilitante').reset();
+
+            return false;
+        };
+
+        // Iniciar
+        window.onload = carregarDados;
+
+        // Atualizações em tempo real
+        database.ref('noticias').on('value', () => carregarDados());
+        database.ref('reflexoes').on('value', () => carregarDados());
+    </script>
+</body>
+</html>
